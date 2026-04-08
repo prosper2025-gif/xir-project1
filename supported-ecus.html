@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Comprehensive list of supported ECU types for professional tuning services - Bosch, Siemens, Continental, Marelli and more.">
+    <meta name="keywords" content="ECU list, supported ECUs, Bosch EDC17, Siemens SIMOS, tuning solutions, DPF off, EGR off, Stage 1">
+    <meta name="author" content="ECU Tuning Pro">
+    <meta name="theme-color" content="#0b0e11">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Supported ECU List | ECU Tuning Pro">
+    <meta property="og:description" content="Browse our comprehensive database of supported ECU types and available tuning solutions">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ECU Tuning Pro">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <title>Supported ECU List | ECU Tuning Pro - Comprehensive Database</title>
+</head>
+<body>
+
+    <!-- Top Information Banner -->
+    <div class="info-banner">
+        <div class="banner-content">
+            <i class="fas fa-database"></i>
+            <span>📊 450+ ECU Types Supported | Constantly Updated Database</span>
+            <i class="fas fa-microchip"></i>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar with Glassmorphism -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none; display: flex; align-items: center; gap: 12px; font-weight: 700; color: #00a3ff;">
+                <i class="fas fa-microchip"></i>
+                <span>ECU Tuning Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="solutions.html" class="nav-link">AI Solutions <span class="badge-new">NEW</span></a>
+                <a href="supported-ecus.html" class="nav-link active">Supported ECUs</a>
+                <a href="privacy.html" class="nav-link">Privacy Policy</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="pricelist.html" class="nav-link nav-btn-pricing">Price List</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Page Header -->
+        <div class="ecu-hero">
+            <h1>SUPPORTED ECU LIST</h1>
+            <div class="hero-underline"></div>
+            <p class="hero-subtitle">Comprehensive database of compatible ECU types and available tuning solutions</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="ecuSearchInput" class="search-input" placeholder="Search by Brand or ECU Name... (e.g., 'Bosch', 'EDC17', 'MED17')">
+                <button class="search-clear" id="clearSearch" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-stats" id="searchStats">
+                Showing <span id="visibleCount">0</span> of <span id="totalCount">0</span> ECUs
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <table class="ecu-table" id="ecuTable">
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th>ECU Name</th>
+                        <th>Solutions</th>
+                    </tr>
+                </thead>
+                <tbody id="ecuTableBody">
+                    <!-- Table data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No ECUs Found</h3>
+            <p>Try adjusting your search terms or browse our full list above.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ecu-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-microchip"></i>
+                    <span>ECU Tuning Pro</span>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2025 ECU Tuning Pro. All rights reserved.</p>
+                </div>
+                <div class="footer-update-note">
+                    <p><i class="fas fa-sync-alt"></i> Database updated weekly with latest ECU protocols</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ECU Database - Easy to add more entries
+        // Format: { brand: "Brand Name", ecu: "ECU Name", solutions: ["DTC", "DPF", "EGR", ...] }
+        
+        const ecuDatabase = [
+            { brand: "Abarth", ecu: "ME17.3.0", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Alfa Romeo", ecu: "9GF", solutions: ["DTC", "LAMBDA", "TVA"] },
+            { brand: "Alfa Romeo", ecu: "EDC16_C39", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Alfa Romeo", ecu: "EDC16_C8", solutions: ["DTC", "EGR", "STAGE1", "TVA"] },
+            { brand: "Alfa Romeo", ecu: "EDC16_C9", solutions: ["DTC", "EGR", "STAGE1", "TVA"] },
+            { brand: "Alfa Romeo", ecu: "EDC17_C49", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TORQUE MONITOR", "TVA"] },
+            { brand: "Alfa Romeo", ecu: "EDC17_C69", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TORQUE MONITOR", "TVA", "VMAX"] },
+            { brand: "Alfa Romeo", ecu: "ME17.3.0", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Alfa Romeo", ecu: "MJ9DF", solutions: ["DTC", "DPF", "EGR", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Alfa Romeo", ecu: "MJD6", solutions: ["DTC", "DPF", "EGR", "LAMBDA", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Alfa Romeo", ecu: "MJD8", solutions: ["DTC", "DPF", "EGR", "LAMBDA", "MAF", "STAGE1", "START STOP", "TVA"] },
+            { brand: "Aston Martin", ecu: "MED17.7.5", solutions: ["DTC", "LAMBDA", "TVA"] },
+            { brand: "Audi", ecu: "DCM3.7", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "TVA"] },
+            { brand: "Audi", ecu: "DCM6.2", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "EDC15_P", solutions: ["DTC", "EGR", "HOT START", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC15_VM", solutions: ["DTC", "EGR", "HOT START", "MAF", "STAGE1"] },
+            { brand: "Audi", ecu: "EDC16_CP34", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC16_U1", solutions: ["DTC", "DPF", "EGR", "FLAPS", "HOT START", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC16_U31", solutions: ["DTC", "DPF", "EGR", "FLAPS", "HOT START", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC16_U34", solutions: ["DTC", "DPF", "EGR", "FLAPS", "HOT START", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC17_C46", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "START STOP", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "EDC17_C54", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "EDC17_C64", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC17_C74", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "START STOP", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "EDC17_CP04", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC17_CP14", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "EDC17_CP20", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "EDC17_CP44", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "EDC17_CP54", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "START STOP", "TVA"] },
+            { brand: "Audi", ecu: "EDC17_CP74", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "START STOP", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MD1CP004", solutions: ["DTC", "CAT", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "START STOP", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MD1CS004", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "SCR", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MD1CS014", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "SCR", "TVA"] },
+            { brand: "Audi", ecu: "MED17.1", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MED17.5.2", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MED17.5.20", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "VMAX"] },
+            { brand: "Audi", ecu: "MED17.5.21", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MED17.5.25", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "VMAX"] },
+            { brand: "Audi", ecu: "MED17.5.5", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MED17.5.53", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MG1CS001", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "MG1CS008", solutions: ["DTC", "CAT", "LAMBDA", "TVA"] },
+            { brand: "Audi", ecu: "MG1CS011", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "PCR2.1", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "LAUNCH CONTROL", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Audi", ecu: "PPD 1.2", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "PPD 1.3", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "PPD 1.5", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Audi", ecu: "SIMOS.18", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "EDC16_C31", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC16_C35", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC16_CP35", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_C06", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_C41", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_C50", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "SCR", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_C56", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "SCR", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_CP02", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_CP06", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_CP09", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "EDC17_CP45", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "MD1CP002", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "MD1CS001", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "MD1CS015", solutions: ["DTC"] },
+            { brand: "BMW", ecu: "MEVD17.2.3", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "POPBANG", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "MEVD17.2.5", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "BMW", ecu: "MEVD17.2.8", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "MEVD17.2.G", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "MG1CS003", solutions: ["DTC", "CAT", "LAMBDA", "POPBANG", "STAGE1", "START STOP", "TVA", "VMAX"] },
+            { brand: "BMW", ecu: "MSD80", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "NOX", "TVA"] },
+            { brand: "Mercedes", ecu: "CRD1", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "TVA"] },
+            { brand: "Mercedes", ecu: "CRD2", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "CRD3", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "TORQUE MONITOR", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "EDC15_C06", solutions: ["DTC", "EGR", "MAF", "STAGE1"] },
+            { brand: "Mercedes", ecu: "EDC16_C2", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Mercedes", ecu: "EDC16_C31", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Mercedes", ecu: "EDC16_CP31", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA"] },
+            { brand: "Mercedes", ecu: "EDC16_CP36", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "TVA"] },
+            { brand: "Mercedes", ecu: "EDC17_C42", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "EDC17_C43", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "TVA"] },
+            { brand: "Mercedes", ecu: "EDC17_C66", solutions: ["DTC", "CAT", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "TORQUE MONITOR", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "EDC17_C84", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TORQUE MONITOR", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "EDC17_CP01", solutions: ["DTC", "FLAPS", "LAMBDA", "TVA"] },
+            { brand: "Mercedes", ecu: "EDC17_CP10", solutions: ["DTC", "CAT", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "EDC17_CP46", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "TORQUE MONITOR", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "EDC17_CP57", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "TVA"] },
+            { brand: "Mercedes", ecu: "MD1CP001", solutions: ["DTC", "CAT", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "TORQUE MONITOR", "TVA"] },
+            { brand: "Mercedes", ecu: "MD1CS006", solutions: ["DTC", "DPF", "EGR", "LAMBDA", "MAF", "NOX", "SCR", "TVA"] },
+            { brand: "Mercedes", ecu: "MED17.7.1", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "NOX", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "MED17.7.2", solutions: ["DTC", "CAT", "FLAPS", "LAMBDA", "MAF", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "MED17.7.3", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "NOX", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Mercedes", ecu: "MED17.7.3.1", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "NOX", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Volkswagen", ecu: "DCM3.7", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "TVA"] },
+            { brand: "Volkswagen", ecu: "DCM6.2", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "SCR", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Volkswagen", ecu: "EDC15_P", solutions: ["DTC", "EGR", "HOT START", "MAF", "STAGE1", "TVA"] },
+            { brand: "Volkswagen", ecu: "EDC17_C46", solutions: ["DTC", "DPF", "EGR", "FLAPS", "LAMBDA", "MAF", "NOX", "SCR", "STAGE1", "START STOP", "TVA", "VMAX"] },
+            { brand: "Volkswagen", ecu: "MED17.5.2", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "POPBANG", "STAGE1", "TVA", "VMAX"] },
+            { brand: "Volkswagen", ecu: "SIMOS.18", solutions: ["DTC", "CAT", "LAMBDA", "MAF", "TVA", "VMAX"] }
+        ];
+
+        // DOM Elements
+        const searchInput = document.getElementById('ecuSearchInput');
+        const clearButton = document.getElementById('clearSearch');
+        const tableBody = document.getElementById('ecuTableBody');
+        const noResultsDiv = document.getElementById('noResults');
+        const visibleCountSpan = document.getElementById('visibleCount');
+        const totalCountSpan = document.getElementById('totalCount');
+
+        // Render solution pills
+        function renderSolutionPills(solutions) {
+            if (!solutions || solutions.length === 0) return '<span class="no-solutions">—</span>';
+            
+            return solutions.map(solution => 
+                `<span class="solution-pill">${solution}</span>`
+            ).join('');
+        }
+
+        // Render table rows
+        function renderTable(ecus) {
+            if (!ecus || ecus.length === 0) {
+                tableBody.innerHTML = '';
+                noResultsDiv.style.display = 'block';
+                visibleCountSpan.textContent = '0';
+                return;
+            }
+            
+            tableBody.innerHTML = ecus.map(ecu => `
+                <tr>
+                    <td class="brand-cell">${escapeHtml(ecu.brand)}</td>
+                    <td class="ecu-cell">${escapeHtml(ecu.ecu)}</td>
+                    <td class="solutions-cell">${renderSolutionPills(ecu.solutions)}</td>
+                </tr>
+            `).join('');
+            
+            noResultsDiv.style.display = 'none';
+            visibleCountSpan.textContent = ecus.length;
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Filter ECUs based on search term
+        function filterECUs() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                renderTable(ecuDatabase);
+                clearButton.style.display = 'none';
+                return;
+            }
+            
+            clearButton.style.display = 'flex';
+            
+            const filtered = ecuDatabase.filter(ecu => 
+                ecu.brand.toLowerCase().includes(searchTerm) || 
+                ecu.ecu.toLowerCase().includes(searchTerm)
+            );
+            
+            renderTable(filtered);
+        }
+
+        // Clear search
+        function clearSearch() {
+            searchInput.value = '';
+            filterECUs();
+            searchInput.focus();
+        }
+
+        // Initialize table
+        function initTable() {
+            totalCountSpan.textContent = ecuDatabase.length;
+            renderTable(ecuDatabase);
+            
+            // Add event listeners
+            searchInput.addEventListener('input', filterECUs);
+            clearButton.addEventListener('click', clearSearch);
+            
+            // Add keyboard shortcut (Escape to clear)
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    clearSearch();
+                }
+            });
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', initTable);
+    </script>
+</body>
+</html>

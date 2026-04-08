@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Professional ECU Tuning Solutions - Stage 1, Stage 2, DPF, EGR, AdBlue Off, and DTC removal. Manual data entry workflow for automotive professionals.">
+    <meta name="keywords" content="ECU tuning, Stage 1, Stage 2, DPF off, EGR off, AdBlue removal, DTC remover, automotive tuning, WhatsApp checkout">
+    <meta name="author" content="ECU Tuning Pro">
+    <meta name="theme-color" content="#0b0e11">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ECU Tuning Solutions | Professional File Service">
+    <meta property="og:description" content="High-performance ECU tuning services with manual data entry workflow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ECU Tuning Pro">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <title>ECU Tuning Solutions | Professional File Service</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0b0e11;
+            color: #e4e6eb;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Custom Scrollbar - Cyber Style */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1e24;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #00a3ff;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00d4ff;
+            box-shadow: 0 0 10px #00a3ff;
+        }
+        
+        /* Glassmorphism Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 14, 17, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 163, 255, 0.3);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00a3ff, #00ff88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #00a3ff;
+            filter: drop-shadow(0 0 5px #00a3ff);
+        }
+        
+        .cart-toggle {
+            position: relative;
+            cursor: pointer;
+            padding: 12px;
+            background: rgba(0, 163, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 163, 255, 0.2);
+        }
+        
+        .cart-toggle:hover {
+            background: rgba(0, 163, 255, 0.2);
+            transform: scale(1.05);
+            border-color: #00a3ff;
+            box-shadow: 0 0 15px rgba(0, 163, 255, 0.3);
+        }
+        
+        .cart-toggle i {
+            font-size: 1.5rem;
+            color: #00a3ff;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+            display: none;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #fff, #00a3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00a3ff, #00ff88, transparent);
+            border-radius: 3px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0a5b0;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+        
+        /* System Input Panel */
+        .system-panel {
+            background: rgba(21, 26, 33, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 163, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .system-panel:hover {
+            border-color: rgba(0, 163, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 163, 255, 0.1);
+        }
+        
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 163, 255, 0.3);
+        }
+        
+        .panel-header i {
+            font-size: 2rem;
+            color: #00a3ff;
+        }
+        
+        .panel-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #00a3ff;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group label i {
+            font-size: 1rem;
+        }
+        
+        .form-group input {
+            background: #151a21;
+            border: 1px solid rgba(0, 163, 255, 0.3);
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: #e4e6eb;
+            font-family: 'Inter', monospace;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input::placeholder {
+            color: #6c757d;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #00a3ff;
+            box-shadow: 0 0 15px rgba(0, 163, 255, 0.3);
+            background: #1a2028;
+        }
+        
+        /* Service Grid */
+        .services-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #fff, #00a3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .service-card {
+            background: rgba(21, 26, 33, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 163, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 163, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #00a3ff;
+            box-shadow: 0 10px 30px rgba(0, 163, 255, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #00a3ff;
+            margin-bottom: 1rem;
+        }
+        
+        .service-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00a3ff, #0088cc);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .add-to-cart-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 163, 255, 0.5);
+            background: linear-gradient(135deg, #00b4ff, #0099dd);
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -550px;
+            width: 550px;
+            height: 100vh;
+            background: rgba(11, 14, 17, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 2px solid #00a3ff;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid rgba(0, 163, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 163, 255, 0.05);
+        }
+        
+        .cart-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #a0a5b0;
+            transition: all 0.3s;
+        }
+        
+        .close-cart:hover {
+            color: #ff4444;
+            transform: rotate(90deg);
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        
+        .cart-item {
+            background: rgba(21, 26, 33, 0.8);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            border-left: 3px solid #00a3ff;
+        }
+        
+        .cart-item:hover {
+            background: rgba(21, 26, 33, 1);
+            transform: translateX(-5px);
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .cart-item-price {
+            color: #00ff88;
+            font-weight: 500;
+        }
+        
+        .remove-item-btn {
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: #ff4444;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .remove-item-btn:hover {
+            background: rgba(255, 68, 68, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .cart-total {
+            padding: 1.5rem;
+            border-top: 2px solid rgba(0, 163, 255, 0.3);
+            border-bottom: 2px solid rgba(0, 163, 255, 0.3);
+            background: rgba(0, 163, 255, 0.05);
+        }
+        
+        .cart-total h3 {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+        }
+        
+        .generate-receipt-btn {
+            margin: 1.5rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #00a3ff, #00ff88);
+            border: none;
+            border-radius: 12px;
+            color: #0b0e11;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .generate-receipt-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .generate-receipt-btn:hover::before {
+            left: 100%;
+        }
+        
+        .generate-receipt-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(0, 163, 255, 0.5);
+        }
+        
+        .generate-receipt-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #a0a5b0;
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* Overlay */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .panel-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .system-panel {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glassmorphism Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">
+                <i class="fas fa-microchip"></i>
+                <span>ECU Tuning Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="solutions.html" class="nav-link">AI Solutions <span class="badge-new">NEW</span></a>
+                <a href="supported-ecus.html" class="nav-link">Supported ECUs</a>
+                <a href="privacy.html" class="nav-link">Privacy Policy</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="pricelist.html" class="nav-link nav-btn-pricing">Price List</a>
+            </div>
+            <div class="cart-toggle" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>ECU TUNING SOLUTIONS</h1>
+            <p>Professional file services with manual data entry workflow</p>
+        </div>
+
+        <!-- System Input Panel (No Upload Zone) -->
+        <div class="system-panel">
+            <div class="panel-header">
+                <i class="fas fa-terminal"></i>
+                <h2>SYSTEM INPUT PANEL</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fas fa-file-code"></i> FILE NAME</label>
+                    <input type="text" id="fileName" placeholder="e.g., BMW_F80_Stage1.bin" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-microchip"></i> ECU TYPE</label>
+                    <input type="text" id="ecuType" placeholder="e.g., Bosch EDC17C64, Siemens SIMOS" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Selection Grid -->
+        <div class="services-section">
+            <h2 class="section-title">TUNING SERVICES</h2>
+            <div class="service-grid" id="service-grid">
+                <!-- Service cards will be populated via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> SERVICE CART</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div class="empty-cart">
+                <i class="fas fa-cart-plus"></i>
+                Your cart is empty
+            </div>
+        </div>
+        <div class="cart-total">
+            <h3>TOTAL: <span id="cart-total">$0</span></h3>
+        </div>
+        <button class="generate-receipt-btn" id="checkout-btn" onclick="handleCheckout()">
+            <i class="fab fa-whatsapp"></i> GENERATE RECEIPT
+        </button>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/cart.js"></script>
+    <script src="js/whatsapp.js"></script>
+    
+    <!-- Integration Script -->
+    <script>
+        // Service data
+        const services = [
+            { id: 'stage1', name: 'Stage 1 Tuning', price: 150, icon: 'fa-tachometer-alt', description: '+30-40% power increase' },
+            { id: 'stage2', name: 'Stage 2 Tuning', price: 250, icon: 'fa-rocket', description: 'Full performance upgrade' },
+            { id: 'dpf-off', name: 'DPF Off', price: 100, icon: 'fa-filter', description: 'Diesel Particulate Filter removal' },
+            { id: 'egr-off', name: 'EGR Off', price: 100, icon: 'fa-recycle', description: 'Exhaust Gas Recirculation delete' },
+            { id: 'adblue-off', name: 'AdBlue Off', price: 120, icon: 'fa-tint', description: 'AdBlue/DEF system removal' },
+            { id: 'dtc-remover', name: 'DTC Remover', price: 90, icon: 'fa-code-branch', description: 'Diagnostic Trouble Code removal' }
+        ];
+        
+        // Render service cards
+        function renderServices() {
+            const grid = document.getElementById('service-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = services.map(service => `
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas ${service.icon}"></i>
+                    </div>
+                    <div class="service-name">${service.name}</div>
+                    <div class="service-price">$${service.price}</div>
+                    <button class="add-to-cart-btn" onclick="addToCartWrapper('${service.id}', '${service.name}', ${service.price})">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        // Wrapper for addToCart with UI feedback
+        function addToCartWrapper(serviceId, name, price) {
+            if (typeof addToCart === 'function') {
+                addToCart(serviceId, name, price);
+                updateCartBadge();
+                
+                // Find the clicked button and show feedback
+                const buttons = document.querySelectorAll('.add-to-cart-btn');
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes(name)) {
+                        const originalHTML = btn.innerHTML;
+                        btn.innerHTML = '<i class="fas fa-check"></i> ADDED!';
+                        btn.style.background = '#00ff88';
+                        btn.style.color = '#0b0e11';
+                        setTimeout(() => {
+                            btn.innerHTML = originalHTML;
+                            btn.style.background = '';
+                            btn.style.color = '';
+                        }, 1000);
+                    }
+                });
+            } else {
+                console.error('addToCart function not loaded');
+            }
+        }
+        
+        // Toggle cart sidebar
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Update cart count badge
+        function updateCartBadge() {
+            const cartState = window.cart?.getCartState();
+            const badge = document.getElementById('cart-count');
+            if (badge && cartState) {
+                const count = cartState.itemCount;
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.style.display = 'inline-block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+        
+        // Handle checkout with validation
+        async function handleCheckout() {
+            const cartState = window.cart?.getCartState();
+            
+            if (!cartState || cartState.items.length === 0) {
+                showNotification('Your cart is empty. Please add services first.', 'error');
+                return;
+            }
+            
+            // Validate form inputs
+            const fileName = document.getElementById('fileName')?.value.trim();
+            const ecuType = document.getElementById('ecuType')?.value.trim();
+            
+            if (!fileName) {
+                showNotification('Please enter the FILE NAME (e.g., BMW_F80_Stage1.bin)', 'error');
+                document.getElementById('fileName')?.focus();
+                return;
+            }
+            
+            if (!ecuType) {
+                showNotification('Please enter the ECU TYPE (e.g., Bosch EDC17C64)', 'error');
+                document.getElementById('ecuType')?.focus();
+                return;
+            }
+            
+            // Show loading state
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const originalText = checkoutBtn.innerHTML;
+            checkoutBtn.innerHTML = '<span class="loading-spinner"></span> PROCESSING...';
+            checkoutBtn.disabled = true;
+            
+            try {
+                if (typeof sendOrder === 'function') {
+                    const result = await sendOrder();
+                    if (result !== false) {
+                        // Close cart after successful checkout
+                        setTimeout(() => {
+                            toggleCart();
+                        }, 1500);
+                    }
+                } else {
+                    console.error('sendOrder function not loaded');
+                    showNotification('Checkout system not ready. Please refresh the page.', 'error');
+                }
+            } catch (error) {
+                console.error('Checkout error:', error);
+                showNotification('Error during checkout. Please try again.', 'error');
+            } finally {
+                setTimeout(() => {
+                    checkoutBtn.innerHTML = originalText;
+                    checkoutBtn.disabled = false;
+                }, 2000);
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            let notification = document.getElementById('custom-notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'custom-notification';
+                notification.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    padding: 15px 20px;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 500;
+                    z-index: 10001;
+                    animation: slideInRight 0.3s ease-out;
+                    max-width: 350px;
+                    background: ${type === 'error' ? '#ff4444' : '#00a3ff'};
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                    font-family: 'Inter', sans-serif;
+                `;
+                document.body.appendChild(notification);
+            }
+            
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        // Override renderCart to update badge
+        const originalRenderCart = window.renderCart;
+        if (originalRenderCart) {
+            window.renderCart = function() {
+                originalRenderCart();
+                updateCartBadge();
+            };
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            updateCartBadge();
+            
+            // Close cart on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const sidebar = document.getElementById('cart-sidebar');
+                    if (sidebar.classList.contains('open')) {
+                        toggleCart();
+                    }
+                }
+            });
+            
+            // Add slideInRight animation if not present
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+        
+        // Listen for cart updates
+        if (window.cart) {
+            window.cart.subscribe(() => {
+                updateCartBadge();
+            });
+        }
+        
+        // Make functions globally available
+        window.toggleCart = toggleCart;
+        window.handleCheckout = handleCheckout;
+        window.addToCartWrapper = addToCartWrapper;
+    </script>
+</body>
+</html>
